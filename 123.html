@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Talyyn ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold-light: #fff3b0;
+      --gold-main: #ffd700;
+      --gold-warm: #ff9e00;
+      --twilight-deep: #120824;
+      --twilight-mid: #2b134a;
+      --twilight-soft: #4a216b;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #3d1c63 0%, #220e3d 48%, #100620 100%);
+      color: #fdf8ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-storybook {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Floating Lanterns Canvas */
+    #lanternCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism Card */
+    .tangled-card {
+      background: rgba(28, 12, 51, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 35px rgba(255, 158, 0, 0.12);
+    }
+
+    /* Golden Glow Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe066 0%, #ffb703 50%, #fb8500 100%);
+      color: #260d3d;
+      box-shadow: 0 0 20px rgba(255, 183, 3, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, font-size 0.25s ease, padding 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 0 32px rgba(255, 215, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* Choice Cards */
+    .choice-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 215, 0, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .choice-card:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: rgba(255, 215, 0, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.selected {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 158, 0, 0.18));
+      border-color: #ffd700;
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.35);
+    }
+
+    /* Gentle Sun Spin */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sun-spin {
+      animation: slowSpin 40s linear infinite;
+    }
+
+    /* Fade In */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.55s ease-out forwards;
+    }
+
+    /* Custom Date Input styling for dark theme */
+    input[type="date"] {
+      color-scheme: dark;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- Background Floating Lanterns -->
+  <canvas id="lanternCanvas"></canvas>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-lg mx-auto">
+    
+    <!-- Corona Sun Motif -->
+    <div class="flex justify-center mb-4">
+      <div class="relative w-16 h-16 flex items-center justify-center">
+        <svg class="w-16 h-16 text-amber-300/90 sun-spin drop-shadow-[0_0_12px_rgba(255,215,0,0.65)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="18" stroke="currentColor" stroke-width="3" fill="rgba(255, 215, 0, 0.18)" />
+          <path d="M50 6 L54 24 L50 28 L46 24 Z" fill="currentColor" />
+          <path d="M50 94 L54 76 L50 72 L46 76 Z" fill="currentColor" />
+          <path d="M6 50 L24 46 L28 50 L24 54 Z" fill="currentColor" />
+          <path d="M94 50 L76 46 L72 50 L76 54 Z" fill="currentColor" />
+          <path d="M19 19 L33 29 L33 33 L29 33 Z" fill="currentColor" />
+          <path d="M81 81 L67 71 L67 67 L71 67 Z" fill="currentColor" />
+          <path d="M81 19 L71 33 L67 33 L67 29 Z" fill="currentColor" />
+          <path d="M19 81 L29 67 L33 67 L33 71 Z" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- PAGE 1: THE ASK -->
+    <section id="page1" class="tangled-card rounded-3xl p-7 sm:p-10 text-center animate-fade-up">
+      <p class="text-amber-300/90 uppercase tracking-[0.2em] text-xs font-semibold mb-3">
+        A Little Birthday Question ✨
+      </p>
+      <h1 class="font-storybook text-4xl sm:text-5xl text-amber-200 drop-shadow-[0_2px_10px_rgba(255,215,0,0.3)] mb-3 leading-tight">
+        Talyyn, I know your birthday is coming...
+      </h1>
+      <p class="text-purple-100/90 text-lg sm:text-xl font-medium mb-8">
+        You wanna go out with me?
+      </p>
+
+      <div id="buttonContainer" class="flex flex-wrap items-center justify-center gap-4 min-h-[80px]">
+        <button
+          id="yesBtn"
+          class="btn-gold font-bold rounded-full px-8 py-3.5 text-lg cursor-pointer select-none"
+        >
+          Yes! ✨
+        </button>
+
+        <button
+          id="noBtn"
+          class="bg-purple-900/70 hover:bg-purple-800/80 text-purple-200 border border-purple-400/30 font-semibold rounded-full px-7 py-3.5 text-base cursor-pointer select-none transition-all duration-200"
+        >
+          No
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: THE PLAN -->
+    <section id="page2" class="hidden tangled-card rounded-3xl p-6 sm:p-9 animate-fade-up">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-2">
+          Best Day Ever 🏮
+        </span>
+        <h2 class="font-storybook text-3xl sm:text-4xl text-amber-200 drop-shadow-[0_2px_8px_rgba(255,215,0,0.3)]">
+          Yay! Pick our birthday adventure:
+        </h2>
+      </div>
+
+      <!-- Where? Selection -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-purple-200 mb-3">
+          Where should we go?
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="activityGrid">
+          <button type="button" data-activity="Coffee trip ☕" class="choice-card rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-2xl">☕</span>
+            <div>
+              <div class="font-bold text-amber-100">Coffee trip</div>
+              <div class="text-xs text-purple-200/75">Cozy chats &amp; warm drinks</div>
+            </div>
+          </button>
+
+          <button type="button" data-activity="Nature trip 🌿" class="choice-card rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-2xl">🌿</span>
+            <div>
+              <div class="font-bold text-amber-100">Nature trip</div>
+              <div class="text-xs text-purple-200/75">Fresh air &amp; pretty views</div>
+            </div>
+          </button>
+
+          <button type="button" data-activity="Mall trip 🛍️" class="choice-card rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-2xl">🛍️</span>
+            <div>
+              <div class="font-bold text-amber-100">Mall trip</div>
+              <div class="text-xs text-purple-200/75">Strolling, food &amp; fun</div>
+            </div>
+          </button>
+
+          <button type="button" data-activity="Surprise you ✨" class="choice-card rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-2xl">✨</span>
+            <div>
+              <div class="font-bold text-amber-100">Surprise you</div>
+              <div class="text-xs text-purple-200/75">Let me plan the magic</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- When? Date Picker -->
+      <div class="mb-6">
+        <label for="dateInput" class="block text-sm font-semibold text-purple-200 mb-2">
+          When are you free?
+        </label>
+        <input
+          type="date"
+          id="dateInput"
+          class="w-full rounded-2xl bg-purple-950/60 border border-amber-300/30 px-4 py-3 text-amber-100 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300/30 transition"
+        />
+      </div>
+
+      <!-- Inline Validation Message -->
+      <p id="errorMsg" class="hidden text-center text-amber-300 text-sm font-medium mb-4 bg-amber-500/10 border border-amber-400/25 rounded-xl py-2 px-3"></p>
+
+      <!-- Submit Button -->
+      <button
+        id="lockInBtn"
+        class="btn-gold w-full font-bold rounded-full py-3.5 text-lg cursor-pointer"
+      >
+        Lock it in! ✨
+      </button>
+    </section>
+
+    <!-- PAGE 3: CONFIRMATION -->
+    <section id="page3" class="hidden tangled-card rounded-3xl p-7 sm:p-10 text-center animate-fade-up">
+      <div class="text-4xl mb-3">🏮✨💜</div>
+      <h2 class="font-storybook text-4xl sm:text-5xl text-amber-200 mb-3">
+        Thankk youu!!, Talyyn!
+      </h2>
+      <p id="summaryText" class="text-purple-100 text-lg font-medium mb-6 leading-relaxed"></p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          id="gmailLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold font-bold rounded-full px-6 py-3.5 text-base inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Send via Gmail</span>
+          <span>💌</span>
+        </a>
+
+        <button
+          id="copyBtn"
+          type="button"
+          class="bg-purple-900/70 hover:bg-purple-800/80 text-amber-100 border border-amber-300/30 font-semibold rounded-full px-6 py-3.5 text-base cursor-pointer transition"
+        >
+          Copy Message 📋
+        </button>
+      </div>
+
+      <div class="mt-4">
+        <a
+          id="mailtoFallback"
+          href="#"
+          class="text-xs text-purple-300/80 hover:text-amber-200 underline underline-offset-4 transition"
+        >
+          Or open default email app instead
+        </a>
+      </div>
+
+      <p id="copyFeedback" class="hidden text-amber-300 text-sm font-medium mt-3">
+        Copied to clipboard! ✨
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. FLOATING LANTERNS BACKGROUND (CANVAS)
+    // ==========================================
+    const canvas = document.getElementById('lanternCanvas');
+    const ctx = canvas.getContext('2d');
+    let lanterns = [];
+    let celebrationBoost = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Lantern {
+      constructor(spawnAtBottom = false) {
+        this.reset(spawnAtBottom);
+      }
+
+      reset(spawnAtBottom = true) {
+        this.x = Math.random() * canvas.width;
+        this.y = spawnAtBottom ? canvas.height + Math.random() * 120 : Math.random() * canvas.height;
+        this.size = 10 + Math.random() * 16;
+        this.speedY = 0.35 + Math.random() * 0.75;
+        this.swayAmp = 0.3 + Math.random() * 0.6;
+        this.swayFreq = 0.008 + Math.random() * 0.012;
+        this.phase = Math.random() * Math.PI * 2;
+        this.opacity = 0.45 + Math.random() * 0.45;
+      }
+
+      update() {
+        this.y -= this.speedY * (celebrationBoost ? 1.8 : 1);
+        this.phase += this.swayFreq;
+        this.x += Math.sin(this.phase) * this.swayAmp;
+
+        if (this.y < -60) {
+          this.reset(true);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.globalAlpha = this.opacity;
+
+        // Outer warm glow
+        const glow = ctx.createRadialGradient(0, 0, this.size * 0.2, 0, 0, this.size * 2.2);
+        glow.addColorStop(0, 'rgba(255, 230, 120, 0.85)');
+        glow.addColorStop(0.45, 'rgba(255, 158, 0, 0.35)');
+        glow.addColorStop(1, 'rgba(255, 158, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lantern body
+        const w = this.size * 0.85;
+        const h = this.size * 1.15;
+        const bodyGrad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+        bodyGrad.addColorStop(0, '#ff9e00');
+        bodyGrad.addColorStop(0.5, '#ffd166');
+        bodyGrad.addColorStop(1, '#fff3b0');
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2, w, h, 4);
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    function initLanterns(count = 26) {
+      lanterns = [];
+      for (let i = 0; i < count; i++) {
+        lanterns.push(new Lantern(false));
+      }
+    }
+
+    function animateLanterns() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const lantern of lanterns) {
+        lantern.update();
+        lantern.draw();
+      }
+      requestAnimationFrame(animateLanterns);
+    }
+
+    window.onload = function () {
+      initLanterns(26);
+      animateLanterns();
+    };
+
+    // ==========================================
+    // 2. PAGE 1 INTERACTION (GROWING YES / MOVING NO)
+    // ==========================================
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    let noClickCount = 0;
+    const noPhrases = [
+      'Are you sure?',
+      'Think again!',
+      'Please? 🥺',
+      'Not an option!',
+      'Nice try! ✨',
+      'Catch me if you can!'
+    ];
+
+    function moveNoButton() {
+      noClickCount++;
+
+      // Update No button text
+      noBtn.textContent = noPhrases[(noClickCount - 1) % noPhrases.length];
+
+      // Make Yes button noticeably larger & brighter
+      const newFontSize = Math.min(18 + noClickCount * 5, 42);
+      const newPadX = Math.min(32 + noClickCount * 10, 76);
+      const newPadY = Math.min(14 + noClickCount * 5, 34);
+      yesBtn.style.fontSize = `${newFontSize}px`;
+      yesBtn.style.padding = `${newPadY}px ${newPadX}px`;
+      yesBtn.style.boxShadow = `0 0 ${24 + noClickCount * 8}px rgba(255, 215, 0, 0.85)`;
+
+      // Move No button to a safe random position within the viewport
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 20;
+      const maxX = Math.max(padding, window.innerWidth - btnRect.width - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnRect.height - padding);
+
+      const randomX = padding + Math.random() * (maxX - padding);
+      const randomY = padding + Math.random() * (maxY - padding);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+      noBtn.style.zIndex = '50';
+    }
+
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      // Hide No button if it was fixed on screen
+      noBtn.style.display = 'none';
+      page1.classList.add('hidden');
+      page2.classList.remove('hidden');
+
+      // Celebratory lantern boost
+      celebrationBoost = true;
+      for (let i = 0; i < 16; i++) {
+        lanterns.push(new Lantern(true));
+      }
+      setTimeout(() => {
+        celebrationBoost = false;
+      }, 2500);
+    });
+
+    // ==========================================
+    // 3. PAGE 2 INTERACTION (ADVENTURE & DATE)
+    // ==========================================
+    const activityCards = document.querySelectorAll('#activityGrid .choice-card');
+    const dateInput = document.getElementById('dateInput');
+    const lockInBtn = document.getElementById('lockInBtn');
+    const errorMsg = document.getElementById('errorMsg');
+
+    let selectedActivity = '';
+
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    activityCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        activityCards.forEach((c) => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedActivity = card.getAttribute('data-activity');
+        errorMsg.classList.add('hidden');
+      });
+    });
+
+    dateInput.addEventListener('change', () => {
+      errorMsg.classList.add('hidden');
+    });
+
+    // ==========================================
+    // 4. PAGE 3 CONFIRMATION & EMAIL / COPY
+    // ==========================================
+    const summaryText = document.getElementById('summaryText');
+    const gmailLink = document.getElementById('gmailLink');
+    const mailtoFallback = document.getElementById('mailtoFallback');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    let finalMessage = '';
+
+    lockInBtn.addEventListener('click', () => {
+      const chosenDate = dateInput.value;
+
+      if (!selectedActivity) {
+        errorMsg.textContent = 'Please pick an adventure first! ✨';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      if (!chosenDate) {
+        errorMsg.textContent = 'Please pick a date so we can lock it in! 📅';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      // Format date nicely
+      const dateObj = new Date(chosenDate + 'T00:00:00');
+      const formattedDate = dateObj.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      summaryText.innerHTML = `I can't wait for our <span class="text-amber-300 font-bold">${selectedActivity}</span> on <span class="text-amber-300 font-bold">${formattedDate}</span>!`;
+
+      finalMessage = `Let's do: ${selectedActivity} on ${formattedDate}. ✨`;
+
+      const subject = encodeURIComponent("Birthday Gala Locked In! ✨");
+      const body = encodeURIComponent(finalMessage);
+      const recipient = "johnpaularellano094@gmail.com";
+
+      gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${subject}&body=${body}`;
+      mailtoFallback.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+      page2.classList.add('hidden');
+      page3.classList.remove('hidden');
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = finalMessage;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyFeedback.classList.remove('hidden');
+        setTimeout(() => copyFeedback.classList.add('hidden'), 2500);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    });
+  </script>
+</body>
+</html>
